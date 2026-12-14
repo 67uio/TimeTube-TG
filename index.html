@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>TimeTube TG — ити & Google AI</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0e1621;color:#fff}
+header,.tabs,.adm{display:flex;gap:6px;padding:8px 12px;background:#17212b;flex-wrap:wrap;align-items:center}
+button,input,select{background:#242f3d;color:#fff;border:none;padding:6px 10px;border-radius:10px;font-size:12px;cursor:pointer}
+button.act,button:hover{background:#5288c1}
+.main{display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:10px}
+.pbox{background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+video,canvas,iframe{width:100%;height:100%;border:none}
+.box{background:#17212b;padding:10px;border-radius:10px;margin-bottom:8px}
+.chat{height:140px;overflow-y:auto;background:#0e1621;padding:6px;border-radius:6px;margin:6px 0;font-size:12px;display:flex;flex-direction:column;gap:4px}
+.msg{background:#182533;padding:4px 8px;border-radius:6px;align-self:flex-start}.msg.me{background:#2b5278;align-self:flex-end}
+.card{display:flex;gap:8px;align-items:center;background:#182533;padding:6px;border-radius:8px;cursor:pointer;margin-bottom:5px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);align-items:center;justify-content:center;flex-direction:column;z-index:10;gap:8px;padding:12px}
+@media(max-width:768px){.main{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+  <b style="color:#5288c1;cursor:pointer" onclick="if(prompt('Код:')==='1829'){adm=ver=1;g('admP').style.display='flex';rnd()}">✈ TimeTube TG (by ити & Google AI)</b>
+  <button style="background:#1b5e20" id="mB" onclick="mI=(mI+1)%4;this.innerText='🛡️ Зеркало #'+(mI+1);if(lY)pY(lY,1)">🛡️ Зеркало #1</button>
+  <button onclick="genA()">🔄 Авторы</button>
+  <button onclick="g('docM').style.display='flex'">📜 Договор</button>
+  <button style="background:#c62828" onclick="stM()">🔴 Эфир</button>
+</header>
+<div class="adm" id="admP" style="display:none"><input id="nT" placeholder="Название"><input id="nU" placeholder="YouTube/mp4"><select id="nC"><option value="edu">Познавательное</option><option value="all">Общее</option><option value="grandma">Бабушки</option><option value="sysadmin">Сисадмины</option><option value="18+">18+</option></select><button style="background:#5288c1" onclick="addV()">+ В эфир</button></div>
+<div class="tabs"><button class="act" onclick="sC('all',this)">Все</button><button onclick="sC('edu',this)">🧠 Познавательное</button><button onclick="sC('grandma',this)">Бабушки</button><button onclick="sC('sysadmin',this)">Сисадмины</button><button onclick="sC('18+',this)">18+</button></div>
+<div class="main">
+  <div>
+    <div style="display:flex;gap:5px;margin-bottom:6px"><input id="ytI" placeholder="Ссылка YouTube..." style="width:100%"><button style="background:#5288c1" onclick="ldY()">▶</button></div>
+    <div class="pbox"><video id="vid" controls autoplay playsinline></video><iframe id="ytF" style="display:none" allow="autoplay;fullscreen"></iframe><canvas id="cv" width="640" height="360" style="display:none"></canvas></div>
+    <h4 id="vT" style="margin:6px 0">TimeTube TG готов</h4><p id="vD" style="color:#7f91a4;font-size:12px;margin:0">Автор: ити (нейросеть Google).</p>
+  </div>
+  <div>
+    <div class="box"><b style="color:#64b5f6;font-size:12px">💬 Комната друзей</b><div class="chat" id="cB"><div class="msg" style="color:#8ab4f8">🛡️ Брейнрот удалён. Посты админа скрыты от детей.</div></div><div style="display:flex;gap:4px"><input id="mI" placeholder="Чат..." style="width:100%" onkeydown="if(event.key==='Enter')sM()"><button style="background:#5288c1" onclick="sM()">➤</button></div></div>
+    <div class="box" id="vL"></div>
+  </div>
+</div>
+<div class="modal" id="docM"><div style="background:#17212b;padding:14px;border-radius:10px;max-width:420px;font-size:13px"><h3>📜 Договор № 1412-2026</h3><p>Права на <b>TimeTube TG</b> принадлежат <b>ити</b> (создано совместно с <b>нейросетью Google</b>). Зарубежные авторы идут с русской озвучкой (Вотчик). Раздел 18+ закрыт камерой.</p><button style="background:#5288c1;width:100%" onclick="g('docM').style.display='none'">Принять</button></div></div>
+<div class="modal" id="ageM"><h3>Проверка 18+</h3><video id="cam" style="width:220px;height:165px" autoplay playsinline></video><p id="sT">Сканирование...</p><button onclick="cC()">Отмена</button></div>
+<script>
+const g=i=>document.getElementById(i),BAN=["мистер макс","влад а4","а4","a4","скибиди","брейнрот","синий трактор"],TOX=["убью","сдохни","мразь","тварь","сука","бля","хуй","пизд","еба"],EDU=["наука","опыты","космос","история","физика","техника"],MIR=["https://piped.video","https://yewtu.be","https://nadeko.net","https://youtube-nocookie.com"];
+const PL={edu:[{n:"Маркус Вэнс",c:"США",f:1,t:"Наука: Термоядерный реактор"},{n:"Дмитрий Соколов",c:"РФ",f:0,t:"Физика и опыты с азотом"},{n:"Хана Такахаси",c:"Япония",f:1,t:"Космос и телескопы"}],grandma:[{n:"Марта Миллер",c:"ФРГ",f:1,t:"Яблочный штрудель"},{n:"Баба Люба",c:"РФ",f:0,t:"Пышные пирожки"}],sysadmin:[{n:"Кевин Рид",c:"США",f:1,t:"Защита Linux"},{n:"Артём Ковалёв",c:"РФ",f:0,t:"Сборка тихого ПК"}],"18+":[{n:"Джейсон Стоун",c:"США",f:1,t:"Ночной подкаст 18+"},{n:"Виктория Громова",c:"РФ",f:0,t:"Взрослый киноклуб 18+"}]};
+let DB=[],mI=0,lY="",cat="all",ver=0,adm=0,cS=null,lS=null,tmr=null;const v=g('vid'),cv=g('cv'),bc=new BroadcastChannel('tt_26');
+function exY(u){const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:(u.length===11?u:0);}
+function ldY(){const id=exY(g('ytI').value.trim());if(id)pY(id,1);}
+function pY(id,s){lY=id;if(tmr)clearInterval(tmr);v.style.display='none';cv.style.display='none';g('ytF').style.display='block';g('ytF').src=MIR[mI]+id+"?autoplay=1";if(s)bc.postMessage({t:'yt',id});}
+function genA(){DB=[];let i=0;['edu','grandma','sysadmin','18+'].forEach(c=>{[...PL[c]].sort(()=>Math.random()-.5).slice(0,2).forEach(a=>{i++;DB.push({id:Date.now()+i,au:a.n,cn:a.c,f:a.f,ava:`https://randomuser.me{/(а|я)$/.test(a.n.split(' ')[0])?'women':'men'}/${(Math.floor(Math.random()*70)+i)%90}.jpg`,t:a.t,c,u:"",d:a.f?`Автор: ${a.n} (${a.c}) • RU Вотчик`:`Автор: ${a.n} (${a.c})`});});});rnd();}
+function msk(t){if(adm)return t;let r=t;TOX.forEach(w=>r=r.replace(new RegExp(w,'gi'),'*'.repeat(w.length)));return r;}
+function cln(t,c){const l=t.toLowerCase();if(BAN.some(w=>l.includes(w)))return 0;if(!adm&&c==='edu')return EDU.some(w=>l.includes(w));return 1;}
+bc.onmessage=e=>{const d=e.data;if(d.t==='msg'&&(!d.hid||adm))addB(d.u,msk(d.txt),0);if(d.t==='pl'&&(!d.v.hid||adm))play(d.v,0);if(d.t==='yt')pY(d.id,0);};
+function addB(u,txt,me){const b=g('cB');b.innerHTML+=`<div class="msg ${me?'me':''}">${!me?`<b>${u}:</b> `:''}${txt}</div>`;b.scrollTop=b.scrollHeight;}
+function sM(){const i=g('mI'),r=i.value.trim();if(!r)return;const txt=msk(r),u=adm?'ити (Админ)':'Друг',hid=(adm&&cat==='edu');addB(u,txt,1);bc.postMessage({t:'msg',u,txt,hid});i.value='';}
+async function stM(){if(lS){lS.getTracks().forEach(t=>t.stop());lS=null;v.srcObject=null;return;}try{lS=await navigator.mediaDevices.getDisplayMedia({video:1,audio:1});g('ytF').style.display='none';cv.style.display='none';v.style.display='block';v.muted=1;v.srcObject=lS;}catch(e){alert("Нужен HTTPS");}}
+function sC(c,b){if(c==='18+'&&!ver)return oC();cat=c;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('act'));if(b)b.classList.add('act');rnd();}
+function addV(){const t=msk(g('nT').value.trim()),u=g('nU').value.trim(),c=g('nC').value;if(!t||!cln(t,c))return alert("Отклонено");DB.unshift({id:Date.now(),au:'ити',cn:'РФ',f:0,ava:'',t,c,u,hid:(adm&&c==='edu'),d:'Добавлено создателем'});g('nT').value='';g('nU').value='';rnd();}
+function rnd(){const b=g('vL');b.innerHTML='';DB.filter(x=>(!x.hid||adm)&&cln(x.t,x.c)&&(cat==='all'||x.c===cat)).forEach(x=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<img style="width:36px;height:36px;border-radius:50%;background:#5288c1" src="${x.ava}"><div><b>${x.t}</b><br><small style="color:#8ab4f8">${x.f?'🎙️ RU Вотчик • ':''}${x.au} (${x.cn})</small></div>`;d.onclick=()=>play(x,1);b.appendChild(d);});}
+function play(x,s){if(x.hid&&!adm)return;if(x.c==='18+'&&!ver)return oC();if(lS)return;g('ytF').style.display='none';g('vT').innerText=x.t;g('vD').innerText=x.d;if(s)bc.postMessage({t:'pl',v:x});if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.t);u.lang='ru-RU';speechSynthesis.speak(u);}const yt=exY(x.u||'');if(yt)return pY(yt,0);if(!x.u)return offS(x);cv.style.display='none';v.style.display='block';v.srcObject=null;v.src=x.u;}
+function offS(x){v.style.display='none';cv.style.display='block';if(tmr)clearInterval(tmr);const ctx=cv.getContext('2d');let f=0;tmr=setInterval(()=>{ctx.fillStyle='#0e1621';ctx.fillRect(0,0,640,360);ctx.fillStyle='#64b5f6';ctx.font='16px monospace';ctx.fillText(x.au+' ('+x.cn+')'+(x.f?' [RU Вотчик]':''),20,60);ctx.fillStyle='#fff';ctx.fillText(x.t,20,100+Math.sin(f++*.1)*5);},50);}
+async function oC(){g('ageM').style.display='flex';try{cS=await navigator.mediaDevices.getUserMedia({video:1});g('cam').srcObject=cS;setTimeout(()=>{ver=1;cC();sC('18+',document.querySelectorAll('.tabs button')[4]);},2500);}catch(e){g('sT').innerText='Нет камеры. Кликните по логотипу для кода 1829.';}}
+function cC(){g('ageM').style.display='none';if(cS)cS.getTracks().forEach(t=>t.stop());}
+genA();
+</script></body></html>
